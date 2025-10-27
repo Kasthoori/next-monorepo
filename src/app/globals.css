@@ -1,26 +1,31 @@
 @import "tailwindcss";
 
+@theme {
+ --color-brand-500: oklch(0.75 0.2 40);
+ --font-sans: ui-sans-serif, system-ui, "Inter", "Segoe-UI", Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+ --breakpoint-3xl:120rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: 255 255 255;
+  --fg: 17 24 39;
+  --muted: 100 116 139;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --bg: 2 6 23;
+  --fg: 241 245 249;
+  --muted: 148 163 184;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html {color-scheme: light dark;}
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  @apply bg-[rgb(var(--bg))] text-[rgb(var(--fg))] antialiased;
+}
+
+a { @apply underline underline-offset-4 decoration-brand-500 hover:opacity-90;}
+.container {
+  @apply mx-auto max-w-3xl px-6;
 }
